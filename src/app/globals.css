@@ -1934,34 +1934,23 @@ h1 em, h2 em {
 .clients .eyebrow { color: #718078; }
 
 .clients__head {
-  max-width: 640px;
-  margin-bottom: 52px;
+  max-width: 100%;
+  margin-bottom: 46px;
+  text-align: center;
 }
 
 .clients__head h2 {
-  margin: 22px 0 16px;
-  font-family: var(--font-display);
-  font-size: clamp(27px, 3.2vw, 38px);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.12;
-  color: var(--ink);
-}
-
-.clients__head h2 em {
-  font-style: normal;
-  color: #37823f;
-}
-
-.clients__head p {
   margin: 0;
-  max-width: 48ch;
-  font-size: 15px;
-  line-height: 1.65;
-  color: #76827b;
+  font-family: var(--font-display);
+  font-size: clamp(17px, 1.8vw, 21px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+  color: #5d6a62;
 }
 
-/* As bordas somem em degradê para a faixa não "cortar" nos cantos */
+/* A faixa vaza para fora do container de propósito: corre de borda a
+   borda da tela, não só da coluna de conteúdo. */
 .clients__viewport {
   position: relative;
   overflow: hidden;
@@ -1985,7 +1974,7 @@ h1 em, h2 em {
   display: flex;
   align-items: center;
   width: max-content;
-  gap: 96px;
+  gap: 104px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2010,9 +1999,9 @@ h1 em, h2 em {
 }
 
 .clients__item img {
-  height: 42px;
+  height: 58px;
   width: auto;
-  max-width: 190px;
+  max-width: 250px;
   object-fit: contain;
   filter: grayscale(1);
   opacity: 0.55;
@@ -2027,8 +2016,8 @@ h1 em, h2 em {
 @media (max-width: 700px) {
   .clients { padding: 64px 0 70px; }
   .clients__head { margin-bottom: 38px; }
-  .clients__track { gap: 48px; }
-  .clients__item img { height: 28px; max-width: 132px; }
+  .clients__track { gap: 56px; }
+  .clients__item img { height: 40px; max-width: 170px; }
 }
 
 /* Sem movimento: a faixa vira grade estática e todas as marcas aparecem */

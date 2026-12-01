@@ -26,34 +26,26 @@ const CLIENTES: Cliente[] = [
 export default function ClientMarquee() {
   if (CLIENTES.length === 0) return null;
 
-  // A faixa precisa de duas cópias da lista: a animação desloca 50% da
-  // largura total, então a segunda cópia entra na tela exatamente quando
-  // a primeira sai — o laço fica sem emenda visível.
-  const faixa = [...CLIENTES, ...CLIENTES];
+  // Com poucas marcas, uma única passagem fica mais estreita que a tela e
+  // deixa um vão. Repete o conjunto até encher, e só então duplica: a
+  // animação desloca 50% da largura total, então a segunda metade entra
+  // exatamente quando a primeira sai e o laço não tem emenda visível.
+  const repeticoes = Math.max(2, Math.ceil(12 / CLIENTES.length));
+  const metade = Array.from({ length: repeticoes }, () => CLIENTES).flat();
+  const faixa = [...metade, ...metade];
 
   return (
     <section className="clients" aria-labelledby="clientes-titulo">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="clients__head reveal-up">
-          <div className="eyebrow">
-            <span className="eyebrow__line" /> EXPERIÊNCIA
-          </div>
-          <h2 id="clientes-titulo">
-            Empresas onde essa infraestrutura
-            <br />
-            <em>já esteve em produção.</em>
-          </h2>
-          <p>
-            Trabalhos conduzidos pelo fundador da LASTRO antes e durante a
-            criação da empresa.
-          </p>
+          <h2 id="clientes-titulo">Empresas onde já atuamos</h2>
         </div>
       </div>
 
       <div className="clients__viewport">
         <ul
           className="clients__track"
-          style={{ ["--qtd" as string]: CLIENTES.length }}
+          style={{ ["--qtd" as string]: metade.length }}
         >
           {faixa.map((cliente, i) => (
             <li
@@ -66,7 +58,9 @@ export default function ClientMarquee() {
               <img
                 src={cliente.arquivo}
                 alt={i >= CLIENTES.length ? "" : cliente.nome}
-                loading="lazy"
+                /* nada de lazy: numa faixa horizontal as imagens fora da
+                   tela nunca entram no viewport, não carregam, e a faixa
+                   colapsa sem largura. São três arquivos, custo irrelevante. */
                 decoding="async"
               />
             </li>
