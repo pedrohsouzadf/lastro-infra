@@ -10,6 +10,7 @@ import ServicesSection from "@/components/ServicesSection";
 import DiagnosticSection from "@/components/DiagnosticSection";
 import StackSection from "@/components/StackSection";
 import ProofSection from "@/components/ProofSection";
+import ClientMarquee from "@/components/ClientMarquee";
 import FAQSection from "@/components/FAQSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
@@ -29,6 +30,7 @@ export default function Home() {
         <DiagnosticSection />
         <StackSection />
         <ProofSection />
+        <ClientMarquee />
         <FAQSection />
         <ContactSection />
       </main>
