@@ -4,9 +4,12 @@ import { ArrowRight, Check } from "lucide-react";
 /**
  * Fase 1 — Raio-X.
  *
- * Preço fixo, escopo fechado, acesso somente leitura.
- * O painel ao lado é mockup: fica marcado como "exemplo ilustrativo"
- * enquanto não houver caso real autorizado para publicar.
+ * Preço fixo, escopo fechado, acesso somente leitura. Por isso o
+ * diagnóstico VERIFICA o backup (existência, retenção, data do último
+ * teste) em vez de restaurar: restaurar é escrita, e escrita é Fase 2.
+ *
+ * O painel é mockup e fica marcado como "exemplo ilustrativo" enquanto
+ * não houver caso real autorizado para publicar.
  */
 
 const ENTREGAS: [string, string, string][] = [
@@ -17,8 +20,8 @@ const ENTREGAS: [string, string, string][] = [
   ],
   [
     "02",
-    "Se o backup restaura de verdade",
-    "teste de restauração de verdade: se volta, o que volta e em quanto tempo",
+    "O estado real do backup",
+    "verificamos backup, retenção e último teste de restauração — sem tocar em nada no ambiente",
   ],
   [
     "03",
@@ -37,16 +40,37 @@ const ENTREGAS: [string, string, string][] = [
   ],
 ];
 
-const PAINEL: [string, string, "ok" | "alerta" | "critico"][] = [
-  ["custo mensal", "R$ 7.420", "alerta"],
-  ["desperdício identificado", "R$ 1.180/mês", "alerta"],
-  ["último restore testado", "nunca", "critico"],
+/** Custo mensal dos últimos 6 meses (valores fictícios). */
+const SERIE: [string, number][] = [
+  ["abr", 5180],
+  ["mai", 5420],
+  ["jun", 5900],
+  ["jul", 6310],
+  ["ago", 6880],
+  ["set", 7420],
+];
+
+/** Composição do custo do mês corrente — soma 7.420. */
+const COMPOSICAO: [string, number][] = [
+  ["Banco de dados", 2980],
+  ["Computação", 2240],
+  ["Armazenamento", 1190],
+  ["Outros", 1010],
+];
+
+const LINHAS: [string, string, "ok" | "alerta" | "critico"][] = [
+  ["último teste de restauração", "nunca", "critico"],
   ["acessos ativos sem uso", "4", "alerta"],
   ["pontos únicos de falha", "2", "critico"],
   ["alertas configurados", "3 de 7", "alerta"],
 ];
 
+const real = (n: number) => `R$ ${n.toLocaleString("pt-BR")}`;
+
 export default function DiagnosticSection() {
+  const teto = Math.max(...SERIE.map(([, v]) => v));
+  const maiorFatia = Math.max(...COMPOSICAO.map(([, v]) => v));
+
   return (
     <section className="diagnostic-section" id="raio-x">
       <div className="diagnostic-grid" aria-hidden="true" />
@@ -106,8 +130,56 @@ export default function DiagnosticSection() {
               <span className="painel__title">Painel do estado atual</span>
               <span className="painel__tag">exemplo ilustrativo</span>
             </figcaption>
+
+            {/* Gráfico 1 — série única, barras; só o mês corrente ganha rótulo */}
+            <div className="painel__bloco">
+              <div className="painel__bloco-head">
+                <span className="painel__bloco-titulo">
+                  Custo mensal · últimos 6 meses
+                </span>
+                <span className="painel__delta">+43% no período</span>
+              </div>
+              <div className="colunas" role="img" aria-label="Custo mensal subindo de R$ 5.180 em abril para R$ 7.420 em setembro">
+                {SERIE.map(([mes, valor], i) => {
+                  const ultimo = i === SERIE.length - 1;
+                  return (
+                    <div className="coluna" key={mes}>
+                      {ultimo && <span className="coluna__valor">{real(valor)}</span>}
+                      <div
+                        className={`coluna__barra${ultimo ? " coluna__barra--forte" : ""}`}
+                        /* 84% e não 100%: sobra topo para o rótulo direto */
+                        style={{ height: `${(valor / teto) * 84}%` }}
+                      />
+                      <span className="coluna__mes">{mes}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Gráfico 2 — barras horizontais, identidade pelo rótulo, não pela cor */}
+            <div className="painel__bloco">
+              <span className="painel__bloco-titulo">
+                Para onde vai o dinheiro
+              </span>
+              <div className="barras">
+                {COMPOSICAO.map(([nome, valor]) => (
+                  <div className="barra" key={nome}>
+                    <span className="barra__nome">{nome}</span>
+                    <div className="barra__trilho">
+                      <div
+                        className="barra__preenchimento"
+                        style={{ width: `${(valor / maiorFatia) * 100}%` }}
+                      />
+                    </div>
+                    <span className="barra__valor">{real(valor)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             <div className="painel__rows">
-              {PAINEL.map(([label, valor, nivel]) => (
+              {LINHAS.map(([label, valor, nivel]) => (
                 <div className="painel__row" key={label}>
                   <span className="painel__label">{label}</span>
                   <span className={`painel__value painel__value--${nivel}`}>

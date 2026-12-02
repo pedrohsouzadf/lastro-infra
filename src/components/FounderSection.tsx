@@ -7,8 +7,6 @@ import { Check } from "lucide-react";
  * A LASTRO é uma pessoa. A seção assume isso em vez de esconder:
  * quem olha a sua infraestrutura é a mesma pessoa que assina o relatório.
  *
- * [PENDENTE] foto do fundador (public/pedro-souza.jpg) — enquanto não
- * chegar, fica o monograma.
  * [PENDENTE] caso zero: um resultado real, com autorização de quem
  * contratou, para entrar abaixo da bio.
  */
@@ -24,8 +22,14 @@ export default function FounderSection() {
     <section className="section section--founder" id="sobre">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 founder-layout">
         <div className="founder-card reveal-up">
-          <div className="founder-photo" aria-hidden="true">
-            <span>PS</span>
+          <div className="founder-photo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/pedro-souza.jpg"
+              alt="Pedro Henrique de Souza, fundador da LASTRO"
+              width={760}
+              height={950}
+            />
           </div>
           <div className="founder-card__id">
             <strong>Pedro Henrique de Souza</strong>
@@ -50,7 +54,7 @@ export default function FounderSection() {
             pessoa, não um time.
           </h2>
           <p>
-            Oito anos em tecnologia da informação. Mantenho sistemas meus em
+            Quase dez anos no mercado de tecnologia. Mantenho sistemas meus em
             produção na AWS — então conheço o lado de quem recebe a fatura e o
             lado de quem é acordado quando cai.
           </p>
