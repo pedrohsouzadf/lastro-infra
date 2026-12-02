@@ -1946,11 +1946,10 @@ h1 em, h2 em {
 .clients__head {
   max-width: 100%;
   margin-bottom: 52px;
-  text-align: center;
 }
 
 .clients__head h2 {
-  margin: 0;
+  margin: 18px 0 0;
   font-family: var(--font-display);
   font-size: clamp(27px, 3.2vw, 38px);
   font-weight: 600;
@@ -1984,7 +1983,7 @@ h1 em, h2 em {
   display: flex;
   align-items: center;
   width: max-content;
-  gap: 104px;
+  gap: 76px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2004,14 +2003,20 @@ h1 em, h2 em {
 
 .clients__item {
   flex: none;
+  /* caixa de tamanho único: cada marca é contida nela, então nenhuma
+     logo domina a faixa só por ter proporção mais larga */
+  width: 172px;
+  height: 54px;
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 
 .clients__item img {
-  height: 58px;
+  max-width: 100%;
+  max-height: 100%;
   width: auto;
-  max-width: 250px;
+  height: auto;
   object-fit: contain;
   filter: grayscale(1);
   opacity: 0.55;
@@ -2026,8 +2031,8 @@ h1 em, h2 em {
 @media (max-width: 700px) {
   .clients { padding: 64px 0 70px; }
   .clients__head { margin-bottom: 38px; }
-  .clients__track { gap: 56px; }
-  .clients__item img { height: 40px; max-width: 170px; }
+  .clients__track { gap: 46px; }
+  .clients__item { width: 124px; height: 38px; }
 }
 
 /* Sem movimento: a faixa vira grade estática e todas as marcas aparecem */
@@ -2772,15 +2777,6 @@ h1 em, h2 em {
   color: #8b998f;
   font-size: 16px;
   line-height: 1.7;
-}
-
-/* Nota da esteira: o trabalho anterior nem sempre foi de infraestrutura. */
-.clients__nota {
-  max-width: 460px;
-  margin: 14px auto 0;
-  color: #76827b;
-  font-size: 13px;
-  line-height: 1.6;
 }
 
 /* ==========================================================================

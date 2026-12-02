@@ -39,11 +39,10 @@ export default function ClientMarquee() {
     <section className="clients" aria-labelledby="clientes-titulo">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="clients__head reveal-up">
-          <h2 id="clientes-titulo">Empresas que atendi como fundador</h2>
-          <p className="clients__nota">
-            Projetos de tecnologia que entreguei antes da LASTRO — nem todos de
-            infraestrutura.
-          </p>
+          <div className="eyebrow">
+            <span className="eyebrow__line" /> CLIENTES
+          </div>
+          <h2 id="clientes-titulo">Quem já confiou no nosso trabalho</h2>
         </div>
       </div>
 
