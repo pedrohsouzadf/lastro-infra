@@ -21,6 +21,7 @@ const CLIENTES: Cliente[] = [
     arquivo: "/clientes/vanessa-rosestolato.png",
   },
   { nome: "EMS Corp", arquivo: "/clientes/ems-corp.png" },
+  { nome: "Teledata", arquivo: "/clientes/teledata.png" },
 ];
 
 export default function ClientMarquee() {
