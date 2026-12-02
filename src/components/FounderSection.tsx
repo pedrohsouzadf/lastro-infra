@@ -58,16 +58,6 @@ export default function FounderSection() {
             produção na AWS — então conheço o lado de quem recebe a fatura e o
             lado de quem é acordado quando cai.
           </p>
-          <p>
-            Cada Raio-X é feito por mim, do primeiro acesso ao relatório. Não
-            passo o trabalho para um júnior nem entrego diagrama de ferramenta
-            automática. Se eu não souber resolver, eu digo.
-          </p>
-          <p className="founder-copy__nota">
-            Trabalho com empresas de software pequenas porque é onde eu
-            consigo olhar a base com atenção. Acima de um certo tamanho, você
-            precisa de um time dedicado — e eu digo isso na primeira conversa.
-          </p>
         </div>
       </div>
     </section>
