@@ -35,12 +35,17 @@ const COLUNAS = [
   'data',
   'nome',
   'empresa',
-  'email',
+  'contato',
+  'tipo',
   'provedor',
   'gasto',
+  'ambientes',
   'operadores',
-  'mensagem',
-  'origem'
+  'incomodo',
+  'origem',
+  // mantidas por histórico: o formulário antigo gravava aqui
+  'email',
+  'mensagem'
 ];
 
 function doPost(e) {
@@ -66,12 +71,16 @@ function doPost(e) {
       data:       new Date(),
       nome:       d.nome       || '',
       empresa:    d.empresa    || '',
-      email:      d.email      || '',
+      contato:    d.contato    || d.email || '',
+      tipo:       d.tipo       || '',
       provedor:   d.provedor   || '',
       gasto:      d.gasto      || '',
+      ambientes:  d.ambientes  || '',
       operadores: d.operadores || '',
-      mensagem:   d.mensagem   || '',
-      origem:     d.origem     || 'landing'
+      incomodo:   d.incomodo   || d.mensagem || '',
+      origem:     d.origem     || 'landing',
+      email:      '',
+      mensagem:   ''
     };
 
     aba.appendRow(cabecalho.map(function (coluna) {
@@ -86,11 +95,14 @@ function doPost(e) {
       MailApp.sendEmail({
         to: AVISO,
         subject: `Novo lead Lastro — ${d.empresa || d.nome}`,
-        body: `${d.nome} · ${d.empresa}\n${d.email}\n\n`
-            + `Provedor: ${d.provedor}\n`
-            + `Gasto mensal: ${d.gasto}\n`
-            + `Quem opera a infra: ${d.operadores}\n\n`
-            + `${d.mensagem || ''}`
+        body: `${d.nome} · ${d.empresa}\n`
+            + `Contato: ${d.contato || d.email || ''}\n\n`
+            + `Tipo de empresa: ${d.tipo || ''}\n`
+            + `Onde roda: ${d.provedor || ''}\n`
+            + `Gasto mensal: ${d.gasto || ''}\n`
+            + `Ambientes: ${d.ambientes || ''}\n`
+            + `Quem opera hoje: ${d.operadores || ''}\n\n`
+            + `O que incomoda: ${d.incomodo || d.mensagem || ''}`
       });
     } catch (mailErr) {
       console.error('lead gravado, e-mail falhou:', mailErr);

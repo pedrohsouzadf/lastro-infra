@@ -24,17 +24,17 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "LASTRO — Infraestrutura cloud para empresas com sistema em produção",
+  title: "LASTRO | Infraestrutura cloud para empresas de software sem time de DevOps",
   description:
-    "Diagnóstico, correção e acompanhamento de infraestrutura em AWS, Vercel e Supabase. Custo, segurança, backup e performance sob controle.",
+    "Raio-X de custo, backup, acessos e continuidade da sua AWS, Vercel ou Supabase em 5 dias úteis. Para SaaS e empresas de software sem DevOps dedicado.",
   metadataBase: new URL("https://lastro.cloud"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "LASTRO — Infraestrutura cloud para empresas com sistema em produção",
+    title: "LASTRO | Infraestrutura cloud para empresas de software sem time de DevOps",
     description:
-      "Diagnóstico, correção e acompanhamento de infraestrutura em AWS, Vercel e Supabase. Custo, segurança, backup e performance sob controle.",
+      "Raio-X de custo, backup, acessos e continuidade da sua AWS, Vercel ou Supabase em 5 dias úteis. Para SaaS e empresas de software sem DevOps dedicado.",
     url: "https://lastro.cloud",
     siteName: "LASTRO",
     locale: "pt_BR",
@@ -42,9 +42,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "LASTRO — Infraestrutura cloud para empresas com sistema em produção",
+    title: "LASTRO | Infraestrutura cloud para empresas de software sem time de DevOps",
     description:
-      "Diagnóstico, correção e acompanhamento de infraestrutura em AWS, Vercel e Supabase. Custo, segurança, backup e performance sob controle.",
+      "Raio-X de custo, backup, acessos e continuidade da sua AWS, Vercel ou Supabase em 5 dias úteis. Para SaaS e empresas de software sem DevOps dedicado.",
   },
   icons: {
     icon: "/favicon.svg",

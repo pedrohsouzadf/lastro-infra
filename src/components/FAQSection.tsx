@@ -20,7 +20,7 @@ export default function FAQSection() {
           <h2>
             Perguntas comuns sobre o
             <br />
-            <em>Raio-X e a sustentação.</em>
+            Raio-X e o acompanhamento.
           </h2>
           <p>
             Tudo o que você precisa saber sobre o processo de diagnóstico,

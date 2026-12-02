@@ -1,52 +1,51 @@
 import React from "react";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
-const workflow = [
+const PASSOS = [
   {
     step: "01",
-    title: "Mapear",
-    text: "Entendemos o produto, o time e os pontos de tensão da operação atual com acesso somente leitura.",
+    title: "Raio-X",
+    text: "Cinco dias úteis, acesso somente leitura, preço fixo.",
+    resultado: "Você passa a saber o estado real da sua infraestrutura.",
   },
   {
     step: "02",
-    title: "Priorizar",
-    text: "Separamos risco real de ruído e montamos um plano com prazos e responsáveis por ordem de impacto.",
+    title: "Correção",
+    text: "Os riscos críticos primeiro, documentados e com alertas configurados.",
+    resultado: "O que estava quebrado para de ser um problema seu.",
   },
   {
     step: "03",
-    title: "Estruturar",
-    text: "Implementamos a base, documentamos as decisões e deixamos seu time focado 100% no produto.",
+    title: "Acompanhamento",
+    text: "Relatório semanal, teste de restauração mensal e revisão de acessos.",
+    resultado: "Alguém fica responsável pela base, todo mês.",
   },
 ];
 
 export default function MethodSection() {
   return (
-    <section className="section section--method" id="metodo">
+    <section className="section section--method" id="como-funciona">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 method-layout">
-        {/* Sticky Left Column */}
         <div className="method-sticky reveal-up">
           <div className="eyebrow">
-            <span className="eyebrow__line" /> COMO A LASTRO TRABALHA
+            <span className="eyebrow__line" /> COMO FUNCIONA
           </div>
           <h2>
-            Menos apagar
+            Descobrir, corrigir,
             <br />
-            incêndios.
-            <br />
-            <em>Mais construir base.</em>
+            e continuar cuidando.
           </h2>
           <p>
-            Entramos onde seu time precisa de clareza: entre o que a aplicação
-            exige e o que a operação consegue sustentar com segurança.
+            Cada fase existe sozinha. Você pode parar no Raio-X e levar o
+            relatório para o seu time executar.
           </p>
           <a className="text-link" href="#contato">
-            Conversar sobre o seu cenário <ArrowUpRight size={16} />
+            Agendar meu Raio-X <ArrowUpRight size={16} />
           </a>
         </div>
 
-        {/* Right Column: Workflow Steps + Mini Terminal */}
         <div className="workflow-list">
-          {workflow.map((item, index) => (
+          {PASSOS.map((item, index) => (
             <div
               className="workflow-item reveal-up"
               style={{ transitionDelay: `${index * 80}ms` }}
@@ -56,30 +55,11 @@ export default function MethodSection() {
               <div className="workflow-item__content">
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
+                <p className="workflow-item__resultado">{item.resultado}</p>
               </div>
               <ArrowUpRight className="workflow-item__arrow" size={19} />
             </div>
           ))}
-
-          {/* Workflow Terminal Badge */}
-          <div className="workflow-terminal reveal-up">
-            <div className="workflow-terminal__top">
-              <span>
-                <i className="status-pip" /> LASTRO / plan
-              </span>
-              <span>bash</span>
-            </div>
-            <div className="workflow-terminal__body">
-              <span className="terminal-prompt">$</span>
-              <span>
-                infra status <b>--ready-for-growth</b>
-              </span>
-              <span className="terminal-cursor" />
-            </div>
-            <div className="workflow-terminal__result">
-              <Check size={13} /> architecture baseline established · 0 downtime
-            </div>
-          </div>
         </div>
       </div>
     </section>

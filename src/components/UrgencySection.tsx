@@ -35,7 +35,7 @@ export default function UrgencySection() {
             <h2>
               Ninguém acorda pensando
               <br />
-              <em>em infraestrutura.</em>
+              em infraestrutura.
             </h2>
           </div>
           <p>

@@ -9,7 +9,9 @@ import MethodSection from "@/components/MethodSection";
 import ServicesSection from "@/components/ServicesSection";
 import DiagnosticSection from "@/components/DiagnosticSection";
 import StackSection from "@/components/StackSection";
-import ProofSection from "@/components/ProofSection";
+import AcompanhamentoSection from "@/components/AcompanhamentoSection";
+import SoftwareHousesSection from "@/components/SoftwareHousesSection";
+import FounderSection from "@/components/FounderSection";
 import ClientMarquee from "@/components/ClientMarquee";
 import FAQSection from "@/components/FAQSection";
 import ContactSection from "@/components/ContactSection";
@@ -28,8 +30,10 @@ export default function Home() {
         <MethodSection />
         <ServicesSection />
         <DiagnosticSection />
+        <AcompanhamentoSection />
         <StackSection />
-        <ProofSection />
+        <SoftwareHousesSection />
+        <FounderSection />
         <ClientMarquee />
         <FAQSection />
         <ContactSection />

@@ -16,20 +16,11 @@ const GRUPOS: Grupo[] = [
   },
   {
     label: "Banco de dados",
-    itens: ["PostgreSQL", "RDS", "Backup & recuperação"],
+    itens: ["PostgreSQL", "Backups & restauração"],
   },
   {
-    label: "Segurança & acesso",
-    itens: ["IAM", "Cognito", "RLS", "Secrets", "WAF"],
-  },
-  {
-    label: "Operação",
-    itens: [
-      "CI/CD",
-      "Monitoramento & alertas",
-      "Gestão de custos",
-      "Automação",
-    ],
+    label: "Acesso",
+    itens: ["IAM"],
   },
 ];
 
@@ -42,13 +33,13 @@ export default function StackSection() {
             <span className="eyebrow__line" /> FERRAMENTAS
           </div>
           <h2>
-            Trabalhamos com
+            Onde eu trabalho
             <br />
-            <em>o que faz sentido.</em>
+            todos os dias.
           </h2>
           <p>
-            Conhecemos o ecossistema moderno. A escolha vem depois do contexto —
-            nunca antes. Migração só quando faz sentido para o negócio.
+            Lista curta de propósito: só o que já usei em produção. Se a sua
+            base roda em outra coisa, eu digo antes de aceitar o trabalho.
           </p>
         </div>
 

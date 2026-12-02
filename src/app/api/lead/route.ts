@@ -12,11 +12,13 @@ export const runtime = "nodejs";
 type Lead = {
   nome?: string;
   empresa?: string;
-  email?: string;
+  contato?: string;
+  tipo?: string;
   provedor?: string;
   gasto?: string;
+  ambientes?: string;
   operadores?: string;
-  mensagem?: string;
+  incomodo?: string;
   website?: string; // honeypot
 };
 
@@ -54,14 +56,21 @@ export async function POST(req: Request) {
   const lead = {
     nome: limpa(body.nome),
     empresa: limpa(body.empresa),
-    email: limpa(body.email),
+    contato: limpa(body.contato),
+    tipo: limpa(body.tipo),
     provedor: limpa(body.provedor),
     gasto: limpa(body.gasto),
+    ambientes: limpa(body.ambientes),
     operadores: limpa(body.operadores),
-    mensagem: limpa(body.mensagem),
+    incomodo: limpa(body.incomodo),
   };
 
-  if (!lead.nome || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.email)) {
+  // O contato é um campo único: aceita e-mail ou telefone.
+  // Um dos dois formatos tem de bater, senão não há como responder o lead.
+  const pareceEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.contato);
+  const pareceTelefone = (lead.contato.match(/\d/g) ?? []).length >= 10;
+
+  if (!lead.nome || !(pareceEmail || pareceTelefone)) {
     return NextResponse.json(
       { ok: false, error: "dados invalidos" },
       { status: 400 }

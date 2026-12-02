@@ -1,6 +1,7 @@
 import React from "react";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import HeroVisual from "./HeroVisual";
+import { WHATSAPP_URL } from "@/data/contato";
 
 export default function Hero() {
   return (
@@ -10,48 +11,48 @@ export default function Hero() {
       <div className="hero-glow hero-glow--two" aria-hidden="true" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 hero-section__inner w-full">
-        {/* Coluna Esquerda: Texto e Ações */}
         <div className="hero-copy reveal-up">
           <div className="eyebrow">
-            <span className="eyebrow__line" /> INFRAESTRUTURA CLOUD
+            <span className="eyebrow__line" /> PARA EMPRESAS DE SOFTWARE SEM DEVOPS
           </div>
 
+          {/* sem <em>: o verde no título fica reservado para "O problema"
+              e para o CTA final, senão deixa de marcar o que importa */}
           <h1>
-            Sua aplicação cresceu.
+            Seu produto está no ar.
             <br />
-            <em>Sua infraestrutura</em> acompanhou?
+            Quem cuida da base dele?
           </h1>
 
           <p className="hero-copy__intro">
-            <strong>Infraestrutura que sustenta o crescimento.</strong> A LASTRO
-            cuida de custo, segurança, backup e performance da infraestrutura de
-            empresas que têm sistema em produção e não têm um time de DevOps.
-            Quando a infraestrutura depende de uma pessoa só, ela não é uma base
-            — é um risco.
+            A LASTRO descobre onde sua nuvem custa mais do que deveria, o que
+            não restaura e o que depende de uma pessoa só — e fica responsável
+            por isso depois, se você quiser.
           </p>
 
           <div className="hero-actions">
-            <a className="button button--primary" href="#raio-x">
-              Fazer um Raio-X <ArrowRight size={17} />
+            <a className="button button--primary" href="#contato">
+              Agendar meu Raio-X <ArrowRight size={17} />
             </a>
-            <a className="text-link" href="#metodo">
-              Conheça o método <ArrowUpRight size={16} />
+            <a
+              className="text-link"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Falar no WhatsApp <ArrowUpRight size={16} />
             </a>
           </div>
 
           <div className="hero-note">
-            <span className="hero-note__mark">
-              <Check size={12} />
-            </span>
-            Diagnóstico técnico, sem apresentação comercial genérica.
+            Acesso somente leitura · Relatório em 5 dias úteis · Preço fixo
           </div>
         </div>
 
-        {/* Coluna Direita: cena isométrica da marca */}
         <div className="hero-visual reveal-up reveal-up--delay">
           <HeroVisual />
           <div className="hero-visual__caption">
-            <span>uma base que não vira gargalo</span>
+            <span>custo, backup e acesso em um lugar só</span>
             <span className="caption-arrow">↗</span>
           </div>
         </div>

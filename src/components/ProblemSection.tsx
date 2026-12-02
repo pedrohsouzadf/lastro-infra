@@ -17,9 +17,8 @@ export default function ProblemSection() {
             </h2>
           </div>
           <p>
-            Quase toda empresa que cresce rápido passa pelo mesmo caminho. O MVP
-            sobe, os clientes chegam, e a infraestrutura vai sendo montada no
-            improviso. Nada quebra — até quebrar.
+            O produto subiu, os clientes chegaram, e a base foi sendo montada no
+            improviso, entre uma entrega e outra. Nada quebra — até quebrar.
           </p>
         </div>
 
@@ -31,22 +30,14 @@ export default function ProblemSection() {
               <Gauge size={28} />
             </span>
             <h3>
-              Custos que escalam
+              A fatura sobe
               <br />
-              mais rápido que o produto
+              e ninguém explica
             </h3>
             <p>
-              Você abre a fatura da AWS/nuvem e ninguém sabe explicar o que está
-              pagando — ou o que pode ser otimizado.
+              Você abre a fatura da nuvem, vê um número maior que o do mês
+              passado e não existe ninguém capaz de dizer o que mudou.
             </p>
-            <div className="problem-card__meter">
-              <small>
-                <span>
-                  desperdício invisível <i>· média do mercado</i>
-                </span>{" "}
-                <b>~32%</b>
-              </small>
-            </div>
           </article>
 
           {/* Card 02: Observabilidade (Accent Deep Green) */}
@@ -56,13 +47,13 @@ export default function ProblemSection() {
               <Activity size={28} />
             </span>
             <h3>
-              Alertas que chegam
+              O cliente avisa
               <br />
-              depois do cliente
+              antes do alerta
             </h3>
             <p>
-              Sem observabilidade ativa, o cliente avisa que o sistema caiu antes
-              de qualquer monitoramento interno.
+              Quando algo cai, quem descobre primeiro é quem está usando. Você
+              fica sabendo pela mensagem de um cliente irritado.
             </p>
             <div className="problem-card__wave" aria-hidden="true">
               <span />
@@ -88,9 +79,9 @@ export default function ProblemSection() {
               sabe operar
             </h3>
             <p>
-              Se quem montou a infraestrutura tirar férias, pedir demissão ou
-              ficar doente, ninguém restaura o banco, publica uma correção ou
-              revoga um acesso.
+              Quem montou a infraestrutura é o único que sabe mexer nela. Se
+              essa pessoa sair da empresa, o risco não vai embora com ela: fica
+              com você.
             </p>
             <div className="problem-card__log">
               <span className="log-dot" />

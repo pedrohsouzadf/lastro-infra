@@ -1,8 +1,8 @@
 import React from "react";
 import {
-  Network,
-  ShieldCheck,
-  Gauge,
+  Wallet,
+  DatabaseBackup,
+  KeyRound,
   Activity,
   Users,
   ArrowUpRight,
@@ -11,43 +11,43 @@ import {
 const services = [
   {
     number: "01",
-    icon: Network,
-    title: "Arquitetura cloud",
+    icon: Wallet,
+    title: "Custo da nuvem sob controle",
     description:
-      "Desenhamos a fundação certa para seu produto hoje — e para os próximos milhões de requisições.",
-    tags: ["AWS", "Vercel", "Supabase"],
+      "Onde o dinheiro está indo, o que é desperdício e quanto dá para cortar sem derrubar nada.",
+    tags: ["Mapa de custos", "Desperdício", "Alertas de gasto"],
   },
   {
     number: "02",
-    icon: ShieldCheck,
-    title: "Segurança & resiliência",
+    icon: DatabaseBackup,
+    title: "Backup que restaura de verdade",
     description:
-      "Menos risco operacional com acesso bem definido, backups testados e recuperação que funciona.",
-    tags: ["IAM", "Backups", "Disaster recovery"],
+      "Backup que nunca foi restaurado é esperança, não garantia. Testamos a restauração e documentamos o tempo.",
+    tags: ["Teste de restauração", "Retenção", "Plano de recuperação"],
   },
   {
     number: "03",
-    icon: Gauge,
-    title: "Performance & escala",
+    icon: KeyRound,
+    title: "Quem tem acesso a quê",
     description:
-      "Encontramos gargalos antes que eles apareçam para seus clientes — e preparamos a escala com método.",
-    tags: ["Observabilidade", "SLOs", "PostgreSQL"],
+      "Chaves antigas, acessos de quem já saiu e permissões amplas demais — revisados e reduzidos ao necessário.",
+    tags: ["Revisão de acessos", "Chaves", "Permissões"],
   },
   {
     number: "04",
     icon: Activity,
-    title: "FinOps & eficiência",
+    title: "Saber que caiu antes do cliente",
     description:
-      "Visibilidade para transformar custo cloud em decisão de negócio, sem cortar o que sustenta o produto.",
-    tags: ["Custos", "Alertas", "Otimização"],
+      "Alertas no que importa, no canal que seu time realmente lê, sem ruído que ninguém olha.",
+    tags: ["Alertas", "Monitoramento", "Pontos únicos de falha"],
   },
   {
     number: "05",
     icon: Users,
-    title: "Continuidade & autonomia",
+    title: "Operação que não depende de uma pessoa",
     description:
-      "Documentação viva, runbook de incidentes e acessos organizados. A operação deixa de depender de uma pessoa.",
-    tags: ["Runbooks", "Documentação", "Gestão de acessos", "Procedimentos"],
+      "Documentação viva, runbook de incidentes e acessos organizados. Seu dev continua no produto.",
+    tags: ["Runbooks", "Documentação", "Continuidade"],
   },
 ];
 
@@ -60,14 +60,13 @@ export default function ServicesSection() {
             <span className="eyebrow__line" /> O QUE FAZEMOS
           </div>
           <h2>
-            Infraestrutura que
+            O que a LASTRO
             <br />
-            <em>deixa o produto respirar.</em>
+            olha na sua base.
           </h2>
           <p>
-            Especialidade técnica para times enxutos que não podem contratar uma
-            infraestrutura inteira — mas precisam de uma base à altura do
-            produto.
+            Cinco frentes, todas ligadas a dinheiro, risco ou tempo. Seu dev
+            continua no produto; a LASTRO cuida da base.
           </p>
         </div>
 
