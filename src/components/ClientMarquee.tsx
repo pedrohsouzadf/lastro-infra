@@ -42,7 +42,11 @@ export default function ClientMarquee() {
           <div className="eyebrow">
             <span className="eyebrow__line" /> CLIENTES
           </div>
-          <h2 id="clientes-titulo">Quem já confiou no nosso trabalho</h2>
+          <h2 id="clientes-titulo">
+            Quem já confiou
+            <br />
+            no nosso trabalho.
+          </h2>
         </div>
       </div>
 
