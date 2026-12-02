@@ -4,11 +4,9 @@ import ScrollReveal from "@/components/ScrollReveal";
 import Hero from "@/components/Hero";
 import SignalBar from "@/components/SignalBar";
 import ProblemSection from "@/components/ProblemSection";
-import UrgencySection from "@/components/UrgencySection";
 import MethodSection from "@/components/MethodSection";
 import ServicesSection from "@/components/ServicesSection";
 import DiagnosticSection from "@/components/DiagnosticSection";
-import StackSection from "@/components/StackSection";
 import AcompanhamentoSection from "@/components/AcompanhamentoSection";
 import SoftwareHousesSection from "@/components/SoftwareHousesSection";
 import FounderSection from "@/components/FounderSection";
@@ -26,12 +24,10 @@ export default function Home() {
         <Hero />
         <SignalBar />
         <ProblemSection />
-        <UrgencySection />
         <MethodSection />
         <ServicesSection />
         <DiagnosticSection />
         <AcompanhamentoSection />
-        <StackSection />
         <SoftwareHousesSection />
         <FounderSection />
         <ClientMarquee />

@@ -1,5 +1,18 @@
 import React from "react";
-import { Gauge, Activity, UserRoundX } from "lucide-react";
+import { Gauge, Activity, UserRoundX, ArrowUpRight } from "lucide-react";
+
+/**
+ * Os gatilhos ficam aqui, abaixo dos cards: a seção faz o visitante
+ * concordar de forma abstrata e as etiquetas convertem a concordância em
+ * reconhecimento pessoal, antes da oferta. São a lista, não o
+ * protagonista — sem ícone, sem número e sem hierarquia entre si.
+ */
+const GATILHOS = [
+  "Quem montou a infra saiu",
+  "Questionário de segurança de cliente",
+  "Due diligence de investidor",
+  "Mais incêndio que feature",
+];
 
 export default function ProblemSection() {
   return (
@@ -17,8 +30,8 @@ export default function ProblemSection() {
             </h2>
           </div>
           <p>
-            O produto subiu, os clientes chegaram, e a base foi sendo montada no
-            improviso, entre uma entrega e outra. Nada quebra — até quebrar.
+            O produto subiu, os clientes chegaram e a base foi montada no
+            improviso. Nada quebra, até que um destes acontece:
           </p>
         </div>
 
@@ -88,6 +101,20 @@ export default function ProblemSection() {
               <span>pessoas que conseguem operar:</span> <b>1</b>
             </div>
           </article>
+        </div>
+
+        <div className="gatilhos reveal-up">
+          <span className="gatilhos__label">Costuma virar urgente quando:</span>
+          <ul className="gatilhos__lista">
+            {GATILHOS.map((gatilho) => (
+              <li className="gatilhos__item" key={gatilho}>
+                {gatilho}
+              </li>
+            ))}
+          </ul>
+          <a className="text-link gatilhos__link" href="#contato">
+            Conversar sobre o seu cenário <ArrowUpRight size={16} />
+          </a>
         </div>
       </div>
     </section>
