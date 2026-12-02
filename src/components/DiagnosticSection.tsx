@@ -58,6 +58,9 @@ const COMPOSICAO: [string, number][] = [
   ["Outros", 1010],
 ];
 
+/* Desperdício identificado — fatia do custo do mês (valores fictícios). */
+const DESPERDICIO = { valor: 1340, total: 7420 };
+
 const LINHAS: [string, string, "ok" | "alerta" | "critico"][] = [
   ["último teste de restauração", "nunca", "critico"],
   ["acessos ativos sem uso", "4", "alerta"],
@@ -70,6 +73,8 @@ const real = (n: number) => `R$ ${n.toLocaleString("pt-BR")}`;
 export default function DiagnosticSection() {
   const teto = Math.max(...SERIE.map(([, v]) => v));
   const maiorFatia = Math.max(...COMPOSICAO.map(([, v]) => v));
+  const pct = Math.round((DESPERDICIO.valor / DESPERDICIO.total) * 100);
+  const volta = 2 * Math.PI * 40; // circunferência do anel no viewBox 100×100
 
   return (
     <section className="diagnostic-section" id="raio-x">
@@ -175,6 +180,31 @@ export default function DiagnosticSection() {
                     <span className="barra__valor">{real(valor)}</span>
                   </div>
                 ))}
+              </div>
+            </div>
+
+            {/* Proporção única: anel com o número no centro, não pizza de
+                categorias — a leitura é "quanto do total", não "quais" */}
+            <div className="painel__bloco painel__rosca">
+              <svg viewBox="0 0 100 100" className="rosca__svg" role="img" aria-label={`Desperdício identificado: ${pct}% do custo mensal`}>
+                <circle className="rosca__trilho" cx="50" cy="50" r="40" />
+                <circle
+                  className="rosca__arco"
+                  cx="50"
+                  cy="50"
+                  r="40"
+                  strokeDasharray={`${(pct / 100) * volta} ${volta}`}
+                />
+                <text className="rosca__num" x="50" y="50">{pct}%</text>
+              </svg>
+              <div className="rosca__legenda">
+                <span className="painel__bloco-titulo">
+                  Desperdício identificado
+                </span>
+                <strong>{real(DESPERDICIO.valor)}/mês</strong>
+                <span className="rosca__nota">
+                  recurso ligado sem uso, sobredimensionado ou duplicado
+                </span>
               </div>
             </div>
 

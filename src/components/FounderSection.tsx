@@ -13,7 +13,7 @@ import { Check } from "lucide-react";
 
 const FORMACAO = [
   "Bacharel em Ciência da Computação",
-  "Pós-graduação em BI & Analytics",
+  "Pós-graduação em Business Intelligence & Analytics",
   "Certificações AWS e Azure",
 ];
 
@@ -49,14 +49,13 @@ export default function FounderSection() {
             <span className="eyebrow__line" /> QUEM ESTÁ POR TRÁS
           </div>
           <h2>
-            A LASTRO é uma
+            Você fala direto
             <br />
-            pessoa, não um time.
+            com quem faz o trabalho.
           </h2>
           <p>
-            Quase dez anos no mercado de tecnologia. Mantenho sistemas meus em
-            produção na AWS — então conheço o lado de quem recebe a fatura e o
-            lado de quem é acordado quando cai.
+            Quase dez anos no mercado de tecnologia. Cuido dos meus próprios
+            sistemas na AWS, controlando os gastos e mantendo o sistema de pé.
           </p>
         </div>
       </div>
